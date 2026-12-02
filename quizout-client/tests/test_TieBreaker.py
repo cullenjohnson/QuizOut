@@ -33,6 +33,8 @@ def tieBreaker(teamBuzzerInfo, qtbot):
 
 class TestWindow(QMainWindow):
     tieBreaker:TieBreaker
+    
+    __test__ = False
 
     def __init__(self, newTieBreaker):
         tieBreaker = newTieBreaker

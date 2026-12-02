@@ -13,8 +13,12 @@ services:
       - db_pass
     volumes:
       - quizout-data:/data
+    networks:
+      - quizout
   web:
     image: nginx
+    depends_on:
+      - quizoutserver
     volumes:
       - ./nginx/proxy_params:/etc/nginx/proxy_params
       - ./nginx/templates:/etc/nginx/templates
@@ -23,6 +27,9 @@ services:
       - "8080:80"
     environment:
       - NGINX_PORT=80
+    networks:
+      - quizout
+
 secrets:
   api_key:
     file: ~/.quizoutserver/secrets/api_key
@@ -30,5 +37,10 @@ secrets:
     file: ~/.quizoutserver/secrets/api_secret
   db_pass:
     file: ~/.quizoutserver/secrets/db_pass
+
+networks:
+  quizout:
+    driver: bridge
+
 volumes:
   quizout-data:
